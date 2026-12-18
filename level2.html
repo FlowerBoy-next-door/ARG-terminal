@@ -50,7 +50,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: grayscale(1) contrast(1.08);
+      /* Цвет фотографий сохранён */
     }
 
     .center {
@@ -106,6 +106,52 @@
       }
     }
 
+    /* Движущиеся логотипы YouTube */
+
+    .youtube-track {
+      position: fixed;
+      left: 0;
+      width: max-content;
+      display: flex;
+      align-items: center;
+      gap: 65px;
+      z-index: 5;
+      opacity: .35;
+      pointer-events: none;
+    }
+
+    .youtube-top {
+      top: 12px;
+      animation: moveRight 45s linear infinite;
+    }
+
+    .youtube-bottom {
+      bottom: 12px;
+      animation: moveLeft 45s linear infinite;
+    }
+
+    .youtube-group {
+      display: flex;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .youtube-logo {
+      width: 48px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    @keyframes moveRight {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+
+    @keyframes moveLeft {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
     @media(max-width:600px) {
       .page {
         grid-template-columns: minmax(0,.8fr) minmax(105px,1.2fr) minmax(0,.8fr);
@@ -130,6 +176,16 @@
         font-size: 8px;
         letter-spacing: .12em;
       }
+
+      .youtube-logo {
+        width: 34px;
+        height: 24px;
+      }
+
+      .youtube-track,
+      .youtube-group {
+        gap: 35px;
+      }
     }
 
     @media(prefers-reduced-motion:reduce) {
@@ -137,11 +193,98 @@
         animation: none;
         opacity: 1;
       }
+
+      .youtube-track {
+        animation: none;
+      }
     }
   </style>
 </head>
 
 <body>
+
+  <!-- Верхняя полоса: движение вправо -->
+  <div class="youtube-track youtube-top">
+    <div class="youtube-group">
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+    </div>
+
+    <div class="youtube-group" aria-hidden="true">
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Нижняя полоса: движение влево -->
+  <div class="youtube-track youtube-bottom">
+    <div class="youtube-group">
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+    </div>
+
+    <div class="youtube-group" aria-hidden="true">
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+      <svg class="youtube-logo" viewBox="0 0 48 34">
+        <rect width="48" height="34" rx="9" fill="#ff0000"/>
+        <path d="M20 9 L32 17 L20 25 Z" fill="white"/>
+      </svg>
+    </div>
+  </div>
+
   <main class="page">
 
     <div class="side">
@@ -166,5 +309,6 @@
     </div>
 
   </main>
+
 </body>
 </html>
