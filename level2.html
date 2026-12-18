@@ -1,228 +1,170 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>НЕ ЗАЛИВАЙ // LEVEL 02</title>
 
-<title>ACCESS TERMINAL</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #050805;
+    }
 
-body {
-    margin: 0;
-    background: #050805;
-    color: #55ff77;
-    font-family: "Courier New", monospace;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
+    body {
+      min-height: 100svh;
+      color: #b8ffbd;
+      font-family: "Courier New", monospace;
+      overflow: hidden;
+    }
 
-.terminal {
-    width: 100%;
-    max-width: 480px;
-    border: 1px solid #236b32;
-    padding: 30px 22px;
-    background: #080e09;
-    box-shadow: 0 0 25px #123b1c55;
-}
+    .page {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(8px, 2vw, 28px);
+      padding: clamp(10px, 2vw, 28px);
+      background:
+        radial-gradient(ellipse at center, rgba(28, 75, 34, .18), transparent 58%),
+        #050805;
+    }
 
-.header {
-    text-align: center;
-    border-bottom: 1px solid #236b32;
-    padding-bottom: 20px;
-    margin-bottom: 30px;
-}
+    .side {
+      height: min(78svh, 760px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
 
-.header h1 {
-    font-size: 23px;
-    letter-spacing: 4px;
-    margin: 0 0 10px;
-}
+    .side img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: grayscale(1) contrast(1.08);
+    }
 
-.header p {
-    color: #438c50;
-    font-size: 11px;
-    margin: 0;
-}
+    .center {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 3.2vh, 30px);
+      text-align: center;
+    }
 
-.label {
-    font-size: 12px;
-    margin-bottom: 15px;
-    color: #8aff9c;
-}
+    .label {
+      color: rgba(184,255,189,.45);
+      font-size: clamp(9px,1vw,12px);
+      letter-spacing: .22em;
+      margin-bottom: 5px;
+    }
 
-input {
-    width: 100%;
-    background: #020402;
-    border: 1px solid #347a40;
-    padding: 16px;
-    color: #55ff77;
-    font-family: inherit;
-    font-size: 22px;
-    letter-spacing: 5px;
-    text-align: center;
-    outline: none;
-}
+    .code {
+      font-size: clamp(15px,2.2vw,30px);
+      line-height: 1;
+      letter-spacing: .13em;
+      white-space: nowrap;
+      opacity: 0;
+      text-shadow: 0 0 10px rgba(90,255,110,.65);
+      animation: reveal 9s infinite;
+    }
 
-input:focus {
-    border-color: #55ff77;
-    box-shadow: 0 0 10px #55ff7733;
-}
+    .code:nth-of-type(2) { animation-delay: 1.5s; }
+    .code:nth-of-type(3) { animation-delay: 3s; }
+    .code:nth-of-type(4) { animation-delay: 4.5s; }
+    .code:nth-of-type(5) { animation-delay: 6s; }
+    .code:nth-of-type(6) { animation-delay: 7.5s; }
 
-button {
-    width: 100%;
-    margin-top: 18px;
-    padding: 15px;
-    background: #12351a;
-    border: 1px solid #55ff77;
-    color: #55ff77;
-    font-family: inherit;
-    font-size: 14px;
-    letter-spacing: 3px;
-    cursor: pointer;
-}
+    @keyframes reveal {
+      0%,3% {
+        opacity: 0;
+        filter: blur(3px);
+        transform: translateY(8px);
+      }
 
-button:active {
-    background: #245c30;
-}
+      8%,13% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
 
-#message {
-    margin-top: 25px;
-    text-align: center;
-    font-size: 13px;
-    min-height: 20px;
-}
+      17%,100% {
+        opacity: 0;
+        filter: blur(3px);
+        transform: translateY(-5px);
+      }
+    }
 
-.footer {
-    border-top: 1px solid #236b32;
-    margin-top: 30px;
-    padding-top: 15px;
-    font-size: 10px;
-    color: #438c50;
-    display: flex;
-    justify-content: space-between;
-}
+    @media(max-width:600px) {
+      .page {
+        grid-template-columns: minmax(0,.8fr) minmax(105px,1.2fr) minmax(0,.8fr);
+        gap: 5px;
+        padding: 8px 4px;
+      }
 
-.success {
-    display: none;
-    text-align: center;
-    line-height: 1.8;
-}
+      .side {
+        height: 62svh;
+      }
 
-.success h2 {
-    letter-spacing: 4px;
-    font-size: 23px;
-}
+      .code {
+        font-size: clamp(10px,2.7vw,16px);
+        letter-spacing: .04em;
+      }
 
-.success p {
-    color: #8aff9c;
-    font-size: 13px;
-}
+      .center {
+        gap: 20px;
+      }
 
-</style>
+      .label {
+        font-size: 8px;
+        letter-spacing: .12em;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .code {
+        animation: none;
+        opacity: 1;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <main class="page">
 
-<div class="terminal">
-
-    <div id="login">
-
-        <div class="header">
-            <h1>НЕ ЗАЛИВАЙ</h1>
-            <p>SECURE ACCESS TERMINAL // 01</p>
-        </div>
-
-        <div class="label">
-            ENTER AUTHORIZATION CODE:
-        </div>
-
-        <input
-            type="text"
-            id="code"
-            inputmode="numeric"
-            maxlength="10"
-            placeholder="__________"
-            autocomplete="off"
-        >
-
-        <button onclick="checkCode()">
-            SUBMIT
-        </button>
-
-        <div id="message">
-            SYSTEM STATUS: LOCKED
-        </div>
-
+    <div class="side">
+      <img src="crane.png" alt="Кран">
     </div>
 
-    <div class="success" id="success">
+    <section class="center" aria-label="Последовательность двоичного кода">
 
-        <h2>ACCESS GRANTED</h2>
+      <div class="label">LEVEL 02 // SIGNAL</div>
 
-        <p>
-            AUTHORIZATION SUCCESSFUL.
-        </p>
+      <div class="code">01110010</div>
+      <div class="code">01100101</div>
+      <div class="code">01101001</div>
+      <div class="code">01111010</div>
+      <div class="code">01100101</div>
+      <div class="code">01110010</div>
 
-        <p>
-            NEW LEVEL UNLOCKED.
-        </p>
+    </section>
 
-        <p>
-            CONNECTION ESTABLISHED.
-        </p>
-
-        <p id="redirect">
-            REDIRECTING...
-        </p>
-
+    <div class="side">
+      <img src="fan-man.webp" alt="Человек с вентилятором вместо головы">
     </div>
 
-    <div class="footer">
-        <span>SYS.01</span>
-        <span>CONNECTION: ACTIVE</span>
-    </div>
-
-</div>
-
-<script>
-
-function checkCode() {
-
-    const code = document.getElementById("code").value;
-    const message = document.getElementById("message");
-
-    if (code === "3784851429") {
-
-        document.getElementById("login").style.display = "none";
-        document.getElementById("success").style.display = "block";
-
-        setTimeout(function() {
-            window.location.href = "level2.html";
-        }, 2000);
-
-    } else {
-
-        message.textContent = "ACCESS DENIED // INVALID CODE";
-        message.style.color = "#ff4444";
-
-    }
-
-}
-
-document.getElementById("code").addEventListener("keydown", function(e) {
-    if (e.key === "Enter") {
-        checkCode();
-    }
-});
-
-</script>
-
+  </main>
 </body>
 </html>
