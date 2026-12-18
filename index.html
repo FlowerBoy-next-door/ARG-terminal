@@ -178,6 +178,10 @@ button:active {
             CONNECTION ESTABLISHED.
         </p>
 
+        <p id="redirect">
+            REDIRECTING...
+        </p>
+
     </div>
 
     <div class="footer">
@@ -198,6 +202,10 @@ function checkCode() {
 
         document.getElementById("login").style.display = "none";
         document.getElementById("success").style.display = "block";
+
+        setTimeout(function() {
+            window.location.href = "level2.html";
+        }, 2000);
 
     } else {
 
