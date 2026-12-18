@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>НЕ ЗАЛИВАЙ // LEVEL 02</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #050805; }
+    body {
+      min-height: 100svh;
+      color: #b8ffbd;
+      font-family: "Courier New", monospace;
+      overflow: hidden;
+    }
+    .page {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(8px, 2vw, 28px);
+      padding: clamp(10px, 2vw, 28px);
+      background:
+        radial-gradient(ellipse at center, rgba(28, 75, 34, .18), transparent 58%),
+        #050805;
+    }
+    .side {
+      height: min(78svh, 760px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+    .side img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: grayscale(1) contrast(1.08);
+    }
+    .center {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 3.2vh, 30px);
+      text-align: center;
+    }
+    .label {
+      color: rgba(184,255,189,.45);
+      font-size: clamp(9px, 1vw, 12px);
+      letter-spacing: .22em;
+      margin-bottom: 5px;
+    }
+    .code {
+      font-size: clamp(15px, 2.2vw, 30px);
+      line-height: 1;
+      letter-spacing: .13em;
+      white-space: nowrap;
+      opacity: 0;
+      text-shadow: 0 0 10px rgba(90,255,110,.65);
+      animation: reveal 9s infinite;
+    }
+    .code:nth-of-type(2) { animation-delay: 1.5s; }
+    .code:nth-of-type(3) { animation-delay: 3s; }
+    .code:nth-of-type(4) { animation-delay: 4.5s; }
+    .code:nth-of-type(5) { animation-delay: 6s; }
+    .code:nth-of-type(6) { animation-delay: 7.5s; }
+
+    @keyframes reveal {
+      0%, 3%   { opacity: 0; filter: blur(3px); transform: translateY(8px); }
+      8%, 13%  { opacity: 1; filter: blur(0); transform: translateY(0); }
+      17%, 100% { opacity: 0; filter: blur(3px); transform: translateY(-5px); }
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        grid-template-columns: minmax(0, .8fr) minmax(105px, 1.2fr) minmax(0, .8fr);
+        gap: 5px;
+        padding: 8px 4px;
+      }
+      .side { height: 62svh; }
+      .code { font-size: clamp(10px, 2.7vw, 16px); letter-spacing: .04em; }
+      .center { gap: 20px; }
+      .label { font-size: 8px; letter-spacing: .12em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .code { animation: none; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="side">
+      <img src="crane.png" alt="Кран">
+    </div>
+
+    <section class="center" aria-label="Последовательность двоичного кода">
+      <div class="label">LEVEL 02 // SIGNAL</div>
+      <div class="code">01110010</div>
+      <div class="code">01100101</div>
+      <div class="code">01101001</div>
+      <div class="code">01111010</div>
+      <div class="code">01100101</div>
+      <div class="code">01110010</div>
+    </section>
+
+    <div class="side">
+      <img src="fan-man.webp" alt="Человек с вентилятором вместо головы">
+    </div>
+  </main>
+</body>
+</html>
